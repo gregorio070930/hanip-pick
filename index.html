@@ -3,10 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=https://hanip-pick.vercel.app/">
+  <meta name="theme-color" content="#181a1b">
   <title>한입픽</title>
+  <style>
+    :root { color-scheme: dark; background: #181a1b; color: #d2cec8; }
+    a { color: #99dbc4; }
+  </style>
+  <script>
+    function localServerAvailable() {
+      return new Promise((resolve) => {
+        const probe = new Image();
+        const timeout = setTimeout(() => resolve(false), 1600);
+        const finish = (available) => {
+          clearTimeout(timeout);
+          resolve(available);
+        };
+        probe.onload = () => finish(true);
+        probe.onerror = () => finish(false);
+        probe.src = "http://127.0.0.1:5080/grill.webp";
+      });
+    }
+
+    async function openHanipPick() {
+      let target = "https://hanip-pick.vercel.app/";
+      if (location.protocol === "file:") {
+        target = await localServerAvailable() ? "http://127.0.0.1:5080/" : "./dist/index.html";
+      }
+      location.replace(target + location.search + location.hash);
+    }
+
+    openHanipPick();
+  </script>
 </head>
 <body>
-  <p><a href="https://hanip-pick.vercel.app/">한입픽 열기</a></p>
+  <p><a href="./dist/index.html">한입픽 열기</a></p>
 </body>
 </html>
